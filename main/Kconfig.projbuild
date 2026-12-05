@@ -1,0 +1,9 @@
+menu "USB PTT"
+    choice USBPTT_BOARD
+        prompt "Board"
+        default USBPTT_BOARD_M5STICKS3
+        config USBPTT_BOARD_M5STICKS3
+            bool "M5StickS3"
+            depends on IDF_TARGET_ESP32S3
+    endchoice
+endmenu

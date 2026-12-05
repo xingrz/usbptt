@@ -1,0 +1,6 @@
+dependencies:
+  idf: "==6.1.1"
+  m5stack/m5unified:
+    git: https://github.com/m5stack/M5Unified.git
+    version: fb20bf98cf73416bf15e004cd4b2237972900f7d
+  espressif/tinyusb: "0.19.0~3"

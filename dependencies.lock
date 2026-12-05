@@ -1,0 +1,45 @@
+dependencies:
+  espressif/tinyusb:
+    component_hash: a40b7f67df6ac254a4afd96c6401cc56f2059ae747d6d7e66b568bca53ad0edc
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32s2
+    - esp32s3
+    - esp32p4
+    - esp32h4
+    - esp32s31
+    version: 0.19.0~3
+  idf:
+    source:
+      type: idf
+    version: 6.1.1
+  m5stack/m5gfx:
+    component_hash: 41da6213540c5ee6428713d2f5f31a56216fe111f84b1595c575c5bf161f8c4e
+    dependencies: []
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 0.3.1
+  m5stack/m5unified:
+    component_hash: a4e7955ab5e2eb3908ec2fd51468cd25c3673588d2a9fe2aafc58fddcfee4e63
+    dependencies:
+    - name: m5stack/m5gfx
+      version: '>=0.3.1'
+    source:
+      git: https://github.com/m5stack/M5Unified.git
+      path: .
+      type: git
+    version: fb20bf98cf73416bf15e004cd4b2237972900f7d
+direct_dependencies:
+- espressif/tinyusb
+- idf
+- m5stack/m5unified
+manifest_hash: 4ba754c986941dbe03b70e427fe88442d5be2111f7a6ff715488555320c92a28
+target: esp32s3
+version: 3.0.0

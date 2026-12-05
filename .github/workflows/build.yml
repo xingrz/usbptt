@@ -1,0 +1,27 @@
+name: 检查固件
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/test.sh
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1.1
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          . /opt/esp/idf/export.sh
+          bash tools/build.sh
+          bash tools/test-usb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usbptt-firmware
+          path: |
+            build/usbptt.bin
+            build/usbptt-firmware.bin
+            build/bootloader/bootloader.bin
+            build/partition_table/partition-table.bin
+            build/flasher_args.json
