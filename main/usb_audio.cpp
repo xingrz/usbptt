@@ -7,10 +7,13 @@
 #include "freertos/task.h"
 #include "tusb.h"
 #include "usbptt/audio.hpp"
+#include "usbptt/voice.hpp"
+#include <algorithm>
 #include <cstring>
 
 namespace {
 usbptt::Audio audio;
+usbptt::Voice voice;
 portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
 bool local_speaking = false, host_mute = false, fault = false, streaming = false;
 bool alternate_active = false; // 仅由 USB 任务访问，挂起时保留主机的 alternate setting。
@@ -19,8 +22,10 @@ usb_phy_handle_t phy;
 
 void gate() {
     const bool enabled = local_speaking && !host_mute && !fault;
-    if (enabled != audio.enabled())
+    if (enabled != audio.enabled()) {
         ++generation;
+        voice.clear();
+    }
     audio.enable(enabled);
 }
 
@@ -28,6 +33,7 @@ void set_streaming(bool active) {
     portENTER_CRITICAL(&mux);
     streaming = active;
     audio.reset();
+    voice.clear();
     ++generation;
     portEXIT_CRITICAL(&mux);
 }
@@ -88,8 +94,21 @@ void usb_task(void*) {
 
 namespace usb_audio {
 void capture(const int16_t* samples, size_t count) {
+    int16_t processed[usbptt::capture_samples];
+    for (size_t offset = 0; offset < count;) {
+        const size_t chunk = std::min(count - offset, usbptt::capture_samples);
+        portENTER_CRITICAL(&mux);
+        voice.process(samples + offset, processed, chunk, audio.enabled());
+        audio.push(processed, chunk, streaming);
+        portEXIT_CRITICAL(&mux);
+        offset += chunk;
+    }
+}
+
+void button_edge() {
     portENTER_CRITICAL(&mux);
-    audio.push(samples, count, streaming);
+    voice.button_edge();
+    audio.silence_queued();
     portEXIT_CRITICAL(&mux);
 }
 

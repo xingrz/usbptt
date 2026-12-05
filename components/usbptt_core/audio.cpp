@@ -15,6 +15,12 @@ void Audio::enable(bool enabled) {
     reset();
 }
 
+void Audio::silence_queued() {
+    for (size_t i = 0; i < size_; ++i)
+        data_[(read_ + i) % capacity] = 0;
+    level_ = 0;
+}
+
 void Audio::push(const int16_t* samples, size_t count, bool streaming) {
     if (!enabled_ || count == 0)
         return;

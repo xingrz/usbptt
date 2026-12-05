@@ -12,6 +12,7 @@ class Audio {
   public:
     void enable(bool enabled);
     void reset();
+    void silence_queued();
     void push(const int16_t* samples, size_t count, bool streaming = true);
     bool pop(int16_t* samples, size_t count);
     size_t size() const { return size_; }

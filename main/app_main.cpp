@@ -14,9 +14,15 @@ extern "C" void app_main() {
     usbptt::Control control;
     usbptt::Meter meter;
     uint32_t drawn = 0;
+    bool previous_button = board::button_down();
     for (;;) {
         uint32_t now = esp_timer_get_time() / 1000;
-        control.update(board::button_down(), now);
+        const bool down = board::button_down();
+        if (down != previous_button) {
+            usb_audio::button_edge();
+            previous_button = down;
+        }
+        control.update(down, now);
         if (!board::healthy())
             usb_audio::set_fault();
         usb_audio::set_local(control.speaking());
