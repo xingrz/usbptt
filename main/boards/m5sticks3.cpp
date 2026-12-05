@@ -38,6 +38,8 @@ bool initialize(Capture capture) {
         return false;
     }
     M5.Display.setRotation(0);
+    // 渲染缓冲保存本机字节序的 RGB565，pushImage 默认按屏幕传输字节序解释。
+    M5.Display.setSwapBytes(true);
     M5.Display.setBrightness(100);
     if (M5.Display.width() != 135 || M5.Display.height() != 240)
         return false;

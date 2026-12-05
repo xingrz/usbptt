@@ -62,7 +62,7 @@ const uint16_t* tud_descriptor_string_cb(uint8_t index, uint16_t langid) {
     (void)langid;
     static uint16_t result[33];
     static char serial[13];
-    const char* strings[] = {NULL, "XiNGRZ", "USB PTT", serial, "Microphone"};
+    const char* strings[] = {NULL, "XiNGRZ", "USB PTT", serial, "USB PTT"};
     size_t length;
     if (index == 0) {
         result[1] = 0x0409;
